@@ -33,7 +33,7 @@
   /* Height of the fixed nav bar. Content that starts at the top of the page
      has to clear it, since the nav is out of flow. */
   --nav-height: 59px;
-  --max-width: 1080px;
+  --max-width: clamp(1080px, 78vw, 1360px);
   --section-padding: clamp(72px, 9vh, 108px) clamp(20px, 5vw, 40px);
   --transition-reveal: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: 0.3s ease;
@@ -285,8 +285,8 @@ body.dark-mode .icon-moon { display: none; }
 }
 
 .hero-avatar {
-  width: clamp(180px, 22vw, 280px);
-  height: clamp(180px, 22vw, 280px);
+  width: clamp(180px, 22vw, 340px);
+  height: clamp(180px, 22vw, 340px);
   border-radius: 50%;
   object-fit: cover;
   display: block;
@@ -294,7 +294,7 @@ body.dark-mode .icon-moon { display: none; }
 }
 
 .hero-title {
-  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -326,10 +326,11 @@ body.dark-mode .icon-moon { display: none; }
 }
 
 .hero-bio {
-  font-size: 16px;
+  font-size: clamp(16px, 0.94vw, 18px);
   line-height: 1.75;
   color: var(--color-text);
-  max-width: 720px;
+  max-width: 880px;
+  text-wrap: pretty;
   margin: 0 0 26px;
 }
 
@@ -491,13 +492,13 @@ body.dark-mode .icon-moon { display: none; }
 }
 
 .edu-school {
-  font-size: 17px;
+  font-size: clamp(17px, 1vw, 19px);
   font-weight: 600;
   color: var(--color-text);
 }
 
 .edu-meta {
-  font-size: 14px;
+  font-size: clamp(14px, 0.82vw, 15.5px);
   color: var(--color-text-secondary);
   display: block;
 }
@@ -505,13 +506,13 @@ body.dark-mode .icon-moon { display: none; }
 .edu-desc {
   display: block;
   margin-top: 6px;
-  font-size: 14px;
+  font-size: clamp(14px, 0.82vw, 15.5px);
   line-height: 1.6;
   color: var(--color-text);
 }
 
 .edu-date {
-  font-size: 14px;
+  font-size: clamp(14px, 0.82vw, 15.5px);
   color: var(--color-text-secondary);
   white-space: nowrap;
   flex-shrink: 0;
@@ -534,14 +535,14 @@ body.dark-mode .logo-dark-invert {
 .card-item {
   display: flex;
   align-items: flex-start;
-  gap: 26px;
+  gap: clamp(26px, 1.9vw, 36px);
 }
 
 /* `contain` rather than `cover`: these thumbnails are paper figures, so
    cropping them loses the panels that make them readable. Wide or tall
    figures letterbox against the card background instead. */
 .card-thumb {
-  width: 240px;
+  width: clamp(240px, 16.5vw, 310px);
   flex-shrink: 0;
   aspect-ratio: 4 / 3;
   object-fit: contain;
@@ -563,7 +564,7 @@ body.dark-mode .card-thumb {
 }
 
 .card-title {
-  font-size: 17px;
+  font-size: clamp(17px, 1vw, 19px);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.01em;
@@ -572,7 +573,7 @@ body.dark-mode .card-thumb {
 }
 
 .card-authors {
-  font-size: 15px;
+  font-size: clamp(15px, 0.85vw, 16px);
   color: var(--color-text-secondary);
   line-height: 1.6;
   margin-bottom: 2px;
@@ -598,7 +599,7 @@ body.dark-mode .card-thumb {
 }
 
 .card-desc {
-  font-size: 15px;
+  font-size: clamp(15px, 0.88vw, 16.5px);
   line-height: 1.7;
   color: var(--color-text);
   margin-bottom: 6px;
