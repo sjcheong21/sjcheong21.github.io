@@ -8,7 +8,7 @@
 
 # Basic Site Settings
 locale                   : "en-US"
-title                    : "Sungjin's Homepage"
+title                    : "Sungjin Cheong"
 title_separator          : "-"
 name                     : &name "Sungjin Cheong"
 description              : &description "LiDAR Software Engineer"

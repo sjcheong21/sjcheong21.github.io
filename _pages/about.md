@@ -1,7 +1,7 @@
 ---
 layout: clean
 permalink: /
-title: "Home"
+title: "Sungjin Cheong"
 description: "Sungjin Cheong — Ph.D. student in Computer Sciences at the WISION Lab, University of Wisconsin–Madison."
 redirect_from:
   - /about/
@@ -19,12 +19,17 @@ hero:
       <a class="hl" href="https://wisionlab.com/" target="_blank" rel="noopener">WISION Lab</a> at the
       <span class="hl">University of Wisconsin–Madison</span>, advised by
       <a class="hl" href="https://pages.cs.wisc.edu/~mohitg/" target="_blank" rel="noopener">Prof. Mohit Gupta</a>.
-      My research focuses on <span class="hl">statistical signal processing</span> and
-      <span class="hl">imaging</span> for LiDAR sensors in extreme conditions, and on
-      leveraging simulation data to improve sensor performance in real-world environments.
-      More recently, I have been exploring how diverse sensing modalities, including LiDAR,
-      RGB, thermal infrared (TIR), and event cameras, can be integrated into
-      <span class="hl">physical AI</span> systems.
+      I have been exploring how diverse sensing modalities, including LiDAR, RGB, thermal
+      infrared (TIR), and event cameras, can be integrated into
+      <span class="hl">physical AI</span> systems. In particular, I investigate how
+      <span class="hl">agentic AI</span> can combine observations across these modalities to
+      build <span class="hl">world models</span> for physical AI.
+    </p>
+    <p>
+      I also develop <span class="hl">statistical signal processing</span> and
+      <span class="hl">imaging</span> algorithms that improve LiDAR sensing in extreme
+      conditions, such as strong glare, and leverage simulation data to improve sensor
+      performance in real-world environments.
     </p>
     <p>
       Previously, I worked at <span class="hl">LG Innotek</span> as a LiDAR researcher, where I
