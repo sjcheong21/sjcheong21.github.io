@@ -227,6 +227,24 @@ body.dark-mode .icon-moon { display: none; }
   pointer-events: none;
 }
 
+/* While hidden, the Home link gives up its space (the negative margin cancels
+   the flex gap) so the visible links stay centred. Desktop only: the mobile bar
+   is left-aligned and scrolls sideways. */
+@media (min-width: 769px) {
+  .nav-home {
+    max-width: 60px;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity var(--transition-fast), max-width var(--transition-fast),
+      margin-right var(--transition-fast);
+  }
+
+  .nav-top:not(.scrolled) .nav-home {
+    max-width: 0;
+    margin-right: -40px;
+  }
+}
+
 /* ===== Reveal Animations ===== */
 .reveal {
   opacity: 0;
@@ -855,5 +873,9 @@ body.dark-mode .content-section.alt {
   .scroll-arrow,
   .hero-scroll-arrow {
     animation: none;
+  }
+
+  .nav-home {
+    transition: none;
   }
 }
