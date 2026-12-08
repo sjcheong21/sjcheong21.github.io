@@ -23,6 +23,7 @@
         </a>
         <nav aria-label="Project navigation">
           <a href="../../#side-projects">&larr; Side Projects</a>
+          <a href="#methods">Methods</a>
           <a href="#profile">Depth profiles</a><a href="#grasp">Grasp trials</a><a href="#tracking">Exp 1</a
           ><a href="#data">Data</a>
         </nav>
@@ -102,6 +103,73 @@
             ><span>Full Webots ground-truth depth</span>
           </div>
         </div>
+      </section>
+
+      <section id="methods" class="wrap research-section" aria-labelledby="glass-title">
+        <div class="glass-echo">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="section-mark"></span>Experiment 2 <i>/</i> Depth sensing</p>
+            <h2 id="glass-title">Why can a dToF pixel on glass report the depth of the belt?</h2>
+            <p>
+              A pulse of light can produce two echoes. A weak reflection from the front of the glass arrives
+              first. Light that passes through the glass and reflects off the conveyor belt arrives later.
+              The simulated dToF sensor picks the strongest valid return at each pixel. When the belt gives
+              the stronger echo, the reported depth places the grasp target behind the glass surface.
+            </p>
+          </div>
+          <figure>
+            <a href="assets/glass-echo-histogram.png" aria-label="Open the glass-echo schematic at full size">
+              <img src="assets/glass-echo-histogram.png" width="1128" height="601" loading="lazy"
+                alt="Photon counts versus return time, with a small early peak from the glass and a taller, later peak from the background." />
+            </a>
+            <figcaption>Schematic photon histogram. The peak heights illustrate one possible return from glass.</figcaption>
+          </figure>
+        </div>
+
+        <div class="section-heading">
+          <h2 id="models-title">Two routes to dense metric depth</h2>
+          <p>Both models predict depth in meters at every pixel. These examples use the same RGB image of a glass bottle from Webots frame 282.</p>
+        </div>
+        <article class="model-row">
+          <div>
+            <h3>Depth Anything V2</h3>
+            <p>
+              A DINOv2 ViT-S encoder extracts features from a single RGB image. A DPT head converts those
+              features into a metric depth map. We used the Small indoor checkpoint fine-tuned on Hypersim,
+              with no scale adjustment for the conveyor scene.
+            </p>
+          </div>
+          <figure>
+            <img src="assets/bottle-rgb.png" width="640" height="480" loading="lazy"
+              alt="RGB frame of the bottle on the conveyor with a magnified inset of the glass." />
+            <figcaption>Input · RGB image</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/frame282-monocular-depth.png" width="640" height="480" loading="lazy"
+              alt="Full-frame Depth Anything V2 prediction with little visible depth contrast between the bottle and the belt." />
+            <figcaption>Output · Monocular depth (m)</figcaption>
+          </figure>
+        </article>
+        <article class="model-row">
+          <div>
+            <h3>dToF-DMDC</h3>
+            <p>
+              A multimodal ViT-S encoder takes the RGB image, sparse dToF depths and a mask marking which
+              pixels have measurements. Each red point supplies one strongest-return depth in meters.
+              A depth decoder uses these inputs to complete the map across the frame.
+            </p>
+          </div>
+          <figure>
+            <img src="assets/frame282-dtof-samples.png" width="640" height="480" loading="lazy"
+              alt="Thirteen red dots on black show the sampled pixel locations across the full frame. The dots are enlarged for visibility." />
+            <figcaption>Additional input · 13 dToF samples</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/frame282-completed-depth.png" width="640" height="480" loading="lazy"
+              alt="Full-frame dToF-DMDC depth map of the same bottle and conveyor, completed from RGB and 13 measured depths." />
+            <figcaption>Output · Completed depth (m)</figcaption>
+          </figure>
+        </article>
       </section>
 
       <section id="profile" class="wrap research-section profile-section" aria-labelledby="profile-title">
@@ -191,10 +259,8 @@
           <p class="eyebrow"><span class="section-mark"></span>Experiment 2 <i>/</i> Depth estimation</p>
           <h2 id="depth-title">How accurate is depth on the bottle surface?</h2>
           <p>
-            The conveyor behind the glass can return a stronger dToF echo than the front surface. Depth
-            Anything V2 predicts a dense metric depth map from RGB. dToF-DMDC predicts a dense map from RGB
-            and a sparse set of measured depths. We sampled those inputs from the simulated strongest-return
-            image.
+            Select a method to compare the full strongest-return dToF map, the RGB-only prediction and the
+            depth map completed from RGB and 13 dToF samples. The dotted outline marks the bottle in frame 282.
           </p>
         </div>
         <div class="depth-workbench">
@@ -1035,7 +1101,9 @@
                 <code>exp2/reported/final_project.pptx</code> and <code>exp2/reported/</code>. We used Webots
                 R2025a with <code>exp2/configs/exp2_glass_box.json</code>. The depth sweep used sampling seed
                 1. Stationary trials used sparse seeds 1–10 at one pose. Moving trials used sparse seed 1 for
-                ten starting poses.
+                ten starting poses. The glass-echo schematic and full-frame model illustrations come from
+                slides 1–2 of <code>cs580-conveyor-exp1/final_project.pptx</code>. Slide 2 uses
+                <code>results/exp2_dtof_gui_bottle/frames/frame_00282.npz</code>.
               </p>
               <p>
                 <strong>Reproducing the tables</strong> From <code>exp2</code>, run
