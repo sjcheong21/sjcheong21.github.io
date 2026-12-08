@@ -256,12 +256,34 @@ hero:
 
     </div>
   </div>
-  <a href="#projects" class="scroll-arrow" aria-label="Scroll to Projects">
+  <a href="#side-projects" class="scroll-arrow" aria-label="Scroll to Side Projects">
     <svg width="30" height="30" viewBox="0 0 30 30"><polyline points="7,12 15,20 23,12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </section>
 
-<section id="projects" class="content-section">
+<section id="side-projects" class="content-section">
+  <div class="section-inner">
+    <h2 class="section-heading reveal">Side Projects</h2>
+    <div class="card-list">
+      <article class="card-item reveal">
+        <img class="card-thumb" src="{{ '/side-projects/cs580-robotics/assets/grasp-scene.png' | relative_url }}" alt="A simulated UR5e arm grasps a translucent box on a conveyor." loading="lazy">
+        <div class="card-body">
+          <h3 class="card-title">Is RGB-only depth enough to grasp translucent objects?</h3>
+          <div class="card-org">CS580 Robotics · Coursework</div>
+          <p class="card-desc">In Webots, I tested whether adding sparse direct time-of-flight measurements to RGB depth estimates helps a robot grasp a translucent box on a stopped or moving conveyor.</p>
+          <div class="card-links">
+            <a href="{{ '/side-projects/cs580-robotics/' | relative_url }}">View project</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <a href="#projects" class="scroll-arrow" aria-label="Scroll to Past Projects">
+    <svg width="30" height="30" viewBox="0 0 30 30"><polyline points="7,12 15,20 23,12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</section>
+
+<section id="projects" class="content-section alt">
   <div class="section-inner">
     <h2 class="section-heading reveal">Past Projects</h2>
     <div class="card-list">
@@ -315,28 +337,6 @@ hero:
         </div>
       </div>
 
-    </div>
-  </div>
-  <a href="#side-projects" class="scroll-arrow" aria-label="Scroll to Side Projects">
-    <svg width="30" height="30" viewBox="0 0 30 30"><polyline points="7,12 15,20 23,12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</section>
-
-<section id="side-projects" class="content-section alt">
-  <div class="section-inner">
-    <h2 class="section-heading reveal">Side Projects</h2>
-    <div class="card-list">
-      <article class="card-item reveal">
-        <img class="card-thumb" src="{{ '/side-projects/cs580-robotics/assets/grasp-scene.png' | relative_url }}" alt="A simulated UR5e arm grasps a translucent box on a conveyor." loading="lazy">
-        <div class="card-body">
-          <h3 class="card-title">Is RGB-only depth enough to grasp translucent objects?</h3>
-          <div class="card-org">CS580 Robotics · Coursework</div>
-          <p class="card-desc">In Webots, I tested whether adding sparse direct time-of-flight measurements to RGB depth estimates helps a robot grasp a translucent box on a stopped or moving conveyor.</p>
-          <div class="card-links">
-            <a href="{{ '/side-projects/cs580-robotics/' | relative_url }}">View project</a>
-          </div>
-        </div>
-      </article>
     </div>
   </div>
 </section>
