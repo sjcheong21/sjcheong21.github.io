@@ -81,6 +81,10 @@
       for (const section of sections) {
         if (section.offsetTop <= window.scrollY + 120) current = section;
       }
+      // The last section can be too short to reach the activation point.
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        current = sections[sections.length - 1];
+      }
       navLinks.forEach(link => {
         link.classList.toggle('active', link.getAttribute('href') === `#${current.id}`);
       });

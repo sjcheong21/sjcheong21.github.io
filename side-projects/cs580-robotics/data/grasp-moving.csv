@@ -1,0 +1,10 @@
+depth,points,attempts,grasps,placed,trials
+reference,0,10,10,8,10
+histogram,0,10,3,2,10
+depth-anything,0,0,0,0,10
+dtof-dmdc,1,9,0,0,10
+dtof-dmdc,4,10,2,2,10
+dtof-dmdc,13,9,3,2,10
+dtof-dmdc,64,10,7,2,10
+dtof-dmdc,256,10,4,3,10
+dtof-dmdc,1024,10,2,2,10

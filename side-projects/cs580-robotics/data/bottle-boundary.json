@@ -1,0 +1,16 @@
+{
+  "source_frame": "results/exp2_dtof_gui_bottle/frames/frame_00282.npz",
+  "stored_mask_prediction": "results/exp2_bottle_surface_sweep/frame_00282_surface.npz",
+  "point_count": 13,
+  "sampling_seed": 1,
+  "slice_row": 234,
+  "scored_surface_pixels": 936,
+  "surface_gt_median_m": 1.720947027206421,
+  "surface_dmdc_median_m": 1.7239785194396973,
+  "surface_mae_cm": 2.300784111022949,
+  "surface_rmse_cm": 3.4442734718322754,
+  "boundary_statistic": "For each row and each side of the mask where 3 inner and 3 outer pixels have valid depth, take the outer mean minus the inner mean. Report the median of the paired signed differences in cm.",
+  "valid_boundary_strips": 102,
+  "gt_boundary_step_cm": 15.559494495391846,
+  "dmdc_boundary_step_cm": 1.5749692916870117
+}
