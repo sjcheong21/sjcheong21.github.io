@@ -19,16 +19,15 @@ hero:
       <a class="hl" href="https://wisionlab.com/" target="_blank" rel="noopener">WISION Lab</a> at the
       <span class="hl">University of Wisconsin–Madison</span>, advised by
       <a class="hl" href="https://pages.cs.wisc.edu/~mohitg/" target="_blank" rel="noopener">Prof. Mohit Gupta</a>.
-      I have been exploring how diverse sensing modalities, including LiDAR, RGB, thermal
-      infrared (TIR), and event cameras, can be integrated into
-      <span class="hl">physical AI</span> systems. In particular, I investigate how
-      <span class="hl">agentic AI</span> can combine observations across these modalities to
-      build <span class="hl">world models</span> for physical AI.
+      I'm currently exploring how to integrate observations from diverse imaging modalities,
+      including LiDAR, RGB, thermal infrared (TIR), and event cameras, into
+      <span class="hl">world models for physical AI</span>, and how to develop models that can
+      <span class="hl">reason across these modalities</span>.
     </p>
     <p>
       I also develop <span class="hl">statistical signal processing</span> and
       <span class="hl">imaging</span> algorithms that improve LiDAR sensing in extreme
-      conditions, such as strong glare, and leverage simulation data to improve sensor
+      conditions, such as strong glare, and use simulation data to improve sensor
       performance in real-world environments.
     </p>
     <p>
